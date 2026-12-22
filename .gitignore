@@ -1,0 +1,14 @@
+.env*
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.zip
+data/
+.venv/
+__pycache__/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store

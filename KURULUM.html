@@ -1,0 +1,81 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tını • Railway kurulum rehberi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecf0ff;background:#10121a;font:16px/1.57 "Segoe UI",system-ui,sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:26px 0 70px}a{color:#80ead7;text-underline-offset:4px}header,nav,.stat{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{border-bottom:1px solid #303344;padding-bottom:20px}nav strong{font-size:24px;letter-spacing:6px}nav span,.eyebrow,small{color:#a9afc5;font-size:12px;font-weight:650;letter-spacing:1.8px}
+header{padding:46px 0}h1{font-size:clamp(38px,5vw,65px);line-height:1.05;margin:10px 0 18px;letter-spacing:-2px}header p{margin:0;color:#b8bfd5;max-width:520px}
+svg{width:32%;height:auto;color:#6be3cd}section{display:grid;grid-template-columns:minmax(0,1fr) 314px;gap:26px;align-items:start}
+article,.card,details{border:1px solid #303548;border-radius:18px;background:#191d29;padding:24px;margin-bottom:14px}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.4px;margin:0 0 12px}h2 span{color:#71e1c9;margin-right:12px;font:600 14px monospace}
+p,li{color:#ccd1e2}li{margin-bottom:7px}ol{padding-left:22px}b{color:#fff}code,button{background:#2a3041;color:#dfddff;font:600 14px/1.6 Consolas,monospace;padding:3px 6px;border-radius:5px;overflow-wrap:anywhere}button{cursor:pointer;border:1px solid #4a5269;padding:6px 12px}button:hover{background:#3c4260}
+label{display:flex;align-items:center;gap:10px;border-top:1px solid #303548;padding-top:15px;cursor:pointer;font-size:14px;font-weight:600;color:#91dfcf}input{width:19px;height:19px;accent-color:#76e6ce;flex-shrink:0}article:has(:checked){border-color:#327f72}article:has(:checked) h2{color:#a4e9de}
+aside{position:sticky;top:14px}.card{padding:20px}.card p{font-size:14px;margin-bottom:0}.card h2{font-size:17px}.warn{background:#2d251f;border-color:#5f4c32}.warn h2{color:#ffcc8e}
+progress{display:block;width:100%;accent-color:#63e5c9;margin:12px 0;height:10px}summary{cursor:pointer;font-weight:600}details{padding:17px 22px}details p{margin-bottom:0}.aside-link{display:block;padding:8px 0}footer{color:#b4bcd0;font-size:13px;padding:20px 0}
+@media(max-width:820px){section{display:flex;flex-direction:column;gap:8px}aside{order:-1;position:static;width:100%}.links,svg{display:none}header{padding:24px 0}article{padding:18px}.card{margin-bottom:10px}nav span{font-size:10px}}
+</style><main>
+<nav><strong>TINI</strong><span>DISCORD  /  RAILWAY</span></nav>
+<header><div><div class="eyebrow">KURULUM REHBERİ &nbsp; · &nbsp; 01</div><h1>Tını’yı Railway’de<br>çalıştır.</h1>
+<p>Bilgisayarına Python kurmadan, kod değiştirmeden botunu Railway’e taşı. Her adımı bitirdiğinde kutuyu işaretle.</p></div>
+<svg aria-hidden="true" viewBox="0 0 330 180" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M10 84v12 M28 69v42 M46 46v88 M64 65v50 M82 78v24 M100 56v68 M118 29v122 M136 12v156 M154 40v100 M172 65v50 M190 81v18 M208 66v48 M226 47v86 M244 28v124 M262 46v88 M280 65v50 M298 78v24 M316 85v10"/></svg></header>
+<section><div>
+<article><h2><span>01</span>Discord uygulamasını hazırla</h2>
+<ol><li><a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a> sayfasında bu müzik botuna ayırdığın uygulamayı aç. Yeni oluşturacaksan <b>New Application</b> ile başla.</li>
+<li><b>Bot → Reset Token</b> ile yeni token üret. Daha önce paylaşılmış bir tokenı kullanma. Yeni değeri bir parola yöneticisinde sakla.</li>
+<li>Eski botun siyah penceresini kapat. Uygulamanın <b>Interactions Endpoint URL</b> alanını boş bırak. Ayrıcalıklı intent anahtarları gerekmiyor.</li></ol>
+<label><input type="checkbox">Yeni tokenım güvende ve eski bot kapalı</label></article>
+<article><h2><span>02</span>Sunucuna davet et</h2>
+<p><b>Installation → Guild Install</b> açık olsun. <b>Install Link</b> altında Discord Provided Link seç. Default Install Settings → Guild Install bölümüne şu kapsamları ekle.</p>
+<p><code>bot</code> <code>applications.commands</code></p>
+<p>Bot izinlerinde <b>View Channels, Send Messages, Embed Links, Connect, Speak</b> seç. Özel bir kanalda bu izinlerin engellenmediğini kontrol et. Yönetici izni gerekmez.</p>
+<p>Kaydet, kurulum bağlantısını aç ve <b>Add to Server</b> ile sunucunu seç. Eski davet doğru izinlere sahipse aynı sunucuya yeniden eklemen gerekmez.</p>
+<label><input type="checkbox">Bot sunucu üye listesinde görünüyor</label></article>
+<article><h2><span>03</span>Yeni bir GitHub deposu oluştur</h2>
+<ol><li><a href="https://github.com/new" target="_blank" rel="noopener">GitHub’da yeni depo</a> aç. İsim olarak <code>tini-muzik</code> yaz. <b>Private</b> seç, boş oluştur.</li>
+<li><b>Uploading an existing file</b> veya <b>Add file → Upload files</b> seç. ZIP’i ayıkladığın klasörün <b>içindekileri</b> sürükle. Eski botun klasörünü karıştırma.</li>
+<li><b>Commit changes</b> ile kaydet. Depoyu açtığında <code>Dockerfile</code>, <code>start.sh</code>, <code>requirements.txt</code>, <code>railway.json</code>, <code>tini/</code> ve <code>tests/</code> doğrudan görünmeli.</li></ol>
+<label><input type="checkbox">Dosyalar depo ana sayfasında, token depoda yok</label></article>
+<article><h2><span>04</span>Railway’e bağla</h2>
+<ol><li><a href="https://railway.com/new" target="_blank" rel="noopener">Railway → New Project</a> üzerinden <b>Deploy from GitHub repo</b> seç. Gerekirse yalnızca yeni depoya erişim ver. <b>tini-muzik</b> deposunu seç.</li>
+<li>Servise tıkla ve <b>Variables → New Variable</b> bölümünü aç. Aşağıdaki düğme sadece değişkenin adını kopyalar.</li></ol>
+<div class="stat"><code>DISCORD_TOKEN</code><button id="copy" type="button">Adı kopyala</button></div>
+<p><b>Value</b> alanına sadece yeni bot tokenını yapıştır. Başına <code>Bot </code> ekleme, tırnak kullanma. Değişikliği kaydet. Token eklenmeden başlayan ilk dağıtım başarısız olursa değişikliklerden sonra yeniden dağıt.</p>
+<p>Otomatik Dockerfile ayarını kullan. Özel Build / Start Command yazma. <b>Serverless</b> kapalı, replica sayısı <b>1</b> olsun. Domain açman gerekmiyor.</p>
+<label><input type="checkbox">DISCORD_TOKEN yalnızca Railway değişkeninde tanımlı</label></article>
+<article><h2><span>05</span>Listelerini kalıcı hale getir</h2>
+<p>Proje tuvalinde ilgili servise sağ tıklayıp <b>Attach Volume</b> seç veya <b>New → Volume</b> ile bu servise ekle. Mount Path alanına <code>/data</code> yaz. Mevcut başka bir servisin diskini kullanma.</p>
+<p><b>Deploy</b> ile bekleyen değişiklikleri uygula. Deploy Logs içinde <b>Tını hazır</b> mesajını ara. Aktif şarkı ve sıra her yeniden dağıtımda kapanır. Favoriler, kayıtlı listeler ve ayarlar diskte kalır.</p>
+<label><input type="checkbox">/data diski bağlı ve dağıtım sağlıklı</label></article>
+<article><h2><span>06</span>İlk sesi dene</h2>
+<p>Discord’da normal ses kanalına gir. Bir metin kanalında aşağıdaki komutları sırayla kullan.</p>
+<ol><li><code>/durum</code> botun çevrimiçi olduğunu gösterir.</li><li><code>/test</code> dört saniyelik melodiyi çalar. Bu adım YouTube’a bağlanmaz.</li>
+<li><code>/dosya</code> ile bir MP3 dene. <code>/ara</code> ile şarkı seç veya <code>/cal</code> ile video bağlantısı ver.</li>
+<li><code>/yardim</code> ile komutları aç. <code>/panel</code> ile oynatıcıyı bulunduğun kanala taşı.</li></ol>
+<label><input type="checkbox">Discord’da test melodisini duydum</label></article>
+<h2 style="margin-top:32px">Bir şey ters giderse</h2>
+<details><summary>Discord girişi reddedildi</summary><p>Bot bölümünden en son oluşturduğun tokenı Railway’de güncelle. Application ID, Public Key ve Client Secret farklı değerlerdir. Değişikliği dağıt. Tokenını ekran görüntüsünde gösterme.</p></details>
+<details><summary>Bot çevrimiçi ama komutları göremiyorum</summary><p>Discord’u Ctrl+R ile yenile. Uygulamanın sunucuna kurulu olduğunu, applications.commands kapsamını ve kullanıcının Uygulama Komutlarını Kullan iznini kontrol et. Global komutların görünmesi biraz sürebilir.</p></details>
+<details><summary>Bot bağlanıyor ama ses yok</summary><p>Temiz bir oturum için /cik kullan, sonra /test çalıştır. Botun sunucuda susturulmadığını ve kullanıcı sesinin açık olduğunu kontrol et. Ses kanalının kapasitesine, Bağlan ve Konuş izinlerine bak. Bağlantı zaman aşımında Railway planının dış ağ ve Discord ses trafiğine erişimini kontrol et.</p></details>
+<details><summary>Melodi çalışıyor ama YouTube çalmıyor</summary><p>YouTube bulut IP’lerine erişimi sınırlayabilir. Arama çalışırken medya isteği 403 dönebilir. Başka bir herkese açık video dene veya /dosya ile MP3 kullan. Bot tokenını değiştirmek bu hatayı düzeltmez.</p></details>
+<details><summary>Dockerfile bulunamadı veya dağıtım durdu</summary><p>Depoda ZIP veya tek bir üst klasör yerine proje dosyaları görünmeli. Build Logs içindeki ilk hata satırına bak. Özel başlatma komutunu kaldır. Volume yolunun /data olduğundan emin ol. Yeniden dağıtım öncesinde ücret ve kaynak kullanımını kontrol et.</p></details>
+</div><aside>
+<div class="card"><div class="stat"><strong>İlerlemen</strong><span id="count" aria-live="polite">0 / 6</span></div><progress max="6" value="0"></progress><p id="note">İlk adım Discord uygulaman.</p></div>
+<div class="card warn"><h2>Tokenını gizli tut</h2><p>Bu sayfa token istemez. Yalnızca Railway’in <b>Variables</b> ekranında kullan. Kaynak koda veya GitHub’a ekleme.</p></div>
+<div class="card links"><h2>Hızlı erişim</h2><a class="aside-link" href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a><a class="aside-link" href="https://github.com/new" target="_blank" rel="noopener">GitHub</a><a class="aside-link" href="https://railway.com/dashboard" target="_blank" rel="noopener">Railway</a></div>
+</aside></section>
+<footer>Tını • Bilgisayarını kapatabilirsin. Bot Railway servisi çalıştığı sürece açık kalır. Kaynak ve disk kullanımı ücret doğurabilir.</footer></main>
+<script>
+const boxes=[...document.querySelectorAll('input')], bar=document.querySelector('progress');
+function update(){
+ const n=boxes.filter(b=>b.checked).length;
+ bar.value=n;document.querySelector('#count').textContent=n+' / 6';
+ document.querySelector('#note').textContent=n===6?'Kurulum tamam. İyi dinlemeler!':n?('Kalan adım sayısı '+(6-n)):'İlk adım Discord uygulaman.';
+ try{localStorage.setItem('tini-setup-v1',JSON.stringify(boxes.map(b=>b.checked)))}catch{}
+}
+try{const saved=JSON.parse(localStorage.getItem('tini-setup-v1')||'[]');boxes.forEach((b,i)=>b.checked=!!saved[i])}catch{}
+boxes.forEach(b=>b.onchange=update);update();
+document.querySelector('#copy').onclick=async function(){
+ try{await navigator.clipboard.writeText('DISCORD_TOKEN');this.textContent='Ad kopyalandı'}catch{this.textContent='Adı elle seç'}
+}
+</script></html>

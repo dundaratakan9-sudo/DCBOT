@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!start.sh
+!tini/
+!tini/*.py
+!tests/
+!tests/*.py
+!requirements.txt
+**/__pycache__/
